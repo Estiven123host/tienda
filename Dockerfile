@@ -1,12 +1,12 @@
-#TAPA 1: COMPILACIO
-FROM maven:3.8.5-openjdk-17 as build
-workdir /app
+# ETAPA 1: COMPILACION
+FROM maven:3.8.5-openjdk-17 AS build
+WORKDIR /app
 COPY . .
 RUN mvn -f pom.xml clean package -DskipTests
 
-#Etapa 2: Creacion de la imagen final
-FROM openjdk:17.0.-jdk-slim
+# ETAPA 2: CREACION DE LA IMAGEN FINAL
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 COPY --from=build /app/target/*.jar ./app.jar
-expose 80
-entrypoint ["java","-jar","app.jar"]
+EXPOSE 80
+ENTRYPOINT ["java","-jar","app.jar"]
