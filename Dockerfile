@@ -1,5 +1,5 @@
 # ETAPA 1: COMPILACION
-FROM maven:3.8.5-openjdk-17 AS build
+FROM maven:3.8.5-openjdk-17 as build
 WORKDIR /app
 COPY . .
 RUN mvn -f pom.xml clean package -DskipTests
