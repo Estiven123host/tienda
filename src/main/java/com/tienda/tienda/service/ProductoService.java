@@ -4,6 +4,7 @@ import com.tienda.tienda.domain.Producto;
 import com.tienda.tienda.repository.ProductoRepository;
 import java.io.IOException;
 import java.util.List;
+import java.math.BigDecimal;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -65,4 +66,20 @@ public class ProductoService {
             throw new IllegalStateException("No se puede eliminar la Producto. Tiene datos asociados.", e);
         }
     }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaDerivada(BigDecimal precioInf, BigDecimal precioSup) {
+        return ProductoRepository.findByPrecioBetweenOrderByPrecioAsc(precioInf, precioSup);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaJPQL(BigDecimal precioInf, BigDecimal precioSup) {
+        return ProductoRepository.consultaJPQL(precioInf, precioSup);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup) {
+        return ProductoRepository.consultaSQL(precioInf, precioSup);
+    }
+
 }
