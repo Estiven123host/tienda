@@ -81,5 +81,9 @@ public class ProductoService {
     public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup) {
         return ProductoRepository.consultaSQL(precioInf, precioSup);
     }
-
+    //Práctica #2
+    @Transactional(readOnly = true)
+    public List<Producto> consultaPractica(Integer idCategoria, Integer existenciasMin) {
+        return ProductoRepository.findByCategoriaIdCategoriaAndExistenciasGreaterThanEqualOrderByPrecioDesc(idCategoria, existenciasMin);
+    }
 }

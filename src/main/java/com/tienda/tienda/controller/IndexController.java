@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Controller
 public class IndexController {
     
-    // Las últimas versiones de Spring, recomiendan utilziar final y contructor en lugar de @autowired
+ 
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
     
@@ -34,7 +34,7 @@ public class IndexController {
         model.addAttribute("idCategoriaActual", idCategoria);
         var categoriaOptional = categoriaService.getCategoria(idCategoria);
         if (categoriaOptional.isEmpty()) {
-            //Puede ser que no se exista la categoria buscada...
+          
             model.addAttribute("productos", java.util.Collections.emptyList());
         } else {
             var categoria = categoriaOptional.get();
